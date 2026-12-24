@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0e1b">
+<meta name="description" content="Explore the Nasdaq-100 with Meridian. Track sector moves, compare daily prices and investigate company earnings, statements and forecasts.">
+<meta property="og:title" content="Meridian · Nasdaq-100">
+<meta property="og:description" content="An interactive market map and company research studio for the Nasdaq-100.">
+<meta property="og:type" content="website">
+<title>Meridian · Nasdaq-100</title>
+<style>/*TYPE*/
+/*STYLES*/</style>
+</head>
+<body>
+<a class="skip" href="#workspace" onclick="event.preventDefault();document.getElementById('workspace').focus()">Skip to workspace</a>
+<div id="meridian" class="shell">
+  <header class="bar">
+    <button class="word" data-do="home" aria-label="Meridian home"><svg viewBox="0 0 32 32" class="world" aria-hidden="true"><circle cx="16" cy="16" r="14"/><g transform="rotate(31 16 16)"><ellipse cx="16" cy="16" rx="6.6" ry="14"/><path d="M2 16h28M4.3 8.3q11.7 4.6 23.4 0M4.3 23.7q11.7-4.6 23.4 0"/></g></svg>Meridian</button>
+    <nav aria-label="Views">
+      <button data-do="atlas"><i data-icon="LayoutGrid"></i>Atlas</button>
+      <button data-do="studio"><i data-icon="ChartCandlestick"></i>Studio</button>
+    </nav>
+    <button data-do="search" class="search" aria-label="Search or compare"><i data-icon="Search"></i><span>Search or compare</span><kbd>⌘ K</kbd></button>
+    <div class="tools">
+       <button data-do="help" aria-label="Keyboard shortcuts" title="Keyboard shortcuts" class="ico"><i data-icon="Keyboard"></i></button>
+       <button class="ico" data-do="theme" aria-label="Use light mode" title="Switch appearance"><i data-icon="Sun"></i></button>
+       <button data-do="about" class="stamp" title="About the data"></button>
+    </div>
+  </header>
+  <main>
+   <div class="mast">
+    <div class="horizon">
+     <div class="aura"></div>
+     <canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas>
+     <div class="orbit"></div>
+    </div>
+    <div class="study-tip" hidden></div>
+    <div class="scene-tools"><button class="ico" data-do="motion" aria-label="Pause motion"></button><button class="ico" data-do="compact" aria-label="Compact header"></button></div>
+    <div class="heading">
+     <div class="title"><h1>Nasdaq-100</h1><div class="subtle">100 companies <span class="sep">·</span> 101 stocks<span class="cur"> <span class="sep">·</span> USD</span></div></div>
+     <div class="breadth" aria-label="Stocks by direction"></div>
+     
+    </div>
+    <div id="identity" hidden></div>
+   </div>
+   <div class="workspace" id="workspace" tabindex="-1">
+    <section class="surface primary" aria-label="Market workspace">
+      <div id="atlas">
+       <div class="lineup">
+        <div class="switch" id="horizon" aria-label="Performance period"></div>
+        <div id="mapHeading"></div>
+        <div class="inline">
+          <button class="ico" data-do="about" aria-label="About the map" title="About the map"><i data-icon="Info"></i></button>
+          <button class="ico expand" data-do="expand" aria-label="Expand map" title="Expand or restore workspace"></button>
+        </div>
+       </div>
+       <div id="map"></div>
+      </div>
+      <div id="studio" hidden><div id="chartbar"></div><div id="chart"></div><section id="fund" aria-label="Financial research" hidden></section></div>
+    </section>
+    <aside id="news" class="surface" aria-label="Company news" hidden>
+     <div class="newsbar"><h2><i data-icon="Newspaper"></i><span id="newsTitle"></span></h2><button class="ico" data-do="about" aria-label="About the headlines"><i data-icon="Info"></i></button></div>
+     <div id="stories"></div>
+    </aside>
+    <aside class="surface rail" aria-label="Stock directory">
+      <div class="railnav"><button data-do="all" class="all">Movers</button><button data-do="watch" class="watch"><i data-icon="Star"></i>Watchlist <span id="wc"></span></button></div>
+      <div class="cols">
+       <button data-sort="sym">Ticker</button><button data-sort="price">Price</button><button data-sort="move">Move</button>
+      </div>
+      <div id="directory"></div>
+      <div class="railfoot"><span id="scope"></span><button data-do="clear" class="textbtn" hidden>Show all</button><button data-do="order" class="textbtn" title="Cycle ranking order"></button></div>
+    </aside>
+   </div>
+   <div class="footnote"><span id="note"></span><span class="keys"><kbd>/</kbd> Search <kbd>P</kbd> Compare <kbd>?</kbd> Shortcuts</span></div>
+  </main>
+  <dialog id="dialog" aria-label="Meridian tools"></dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+</div>
+<script>
+(()=>{'use strict';
+/*CONTENTS*/
+/*LOGIC*/
+})()
+</script>
+</body>
+</html>

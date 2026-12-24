@@ -1,0 +1,5 @@
+SELECT DISTINCT ?co ?ticker ?cap ?date WHERE {
+ VALUES ?ticker { "NVDA" "AMD" "AVGO" "MU" "ASML" "INTC" "TXN" "AMAT" "LRCX" "ARM" "KLAC" "QCOM" "ADI" "MRVL" "MPWR" "NXPI" "ALAB" "TER" "MSFT" "PLTR" "ANT" "CRWD" "PANW" "SHOP" "FTNT" "APP" "SNPS" "ADBE" "CDNS" "INTU" "DDOG" "ADSK" "WDAY" "NBIS" "MSTR" "PAYX" "ADP" "ROP" "AAPL" "META" "GOOGL" "GOOG" "CSCO" "NFLX" "TMUS" "STX" "WDC" "SNDK" "CMCSA" "LITE" "TRI" "TTWO" "AMZN" "TSLA" "WMT" "COST" "PEP" "PDD" "SBUX" "BKNG" "ABNB" "MAR" "MNST" "MDLZ" "HLT" "MELI" "DASH" "ORLY" "KMB" "ROST" "CCEP" "KDP" "PYPL" "GM" "SPCX" "CEG" "HON" "LIN" "CSX" "CTAS" "FAST" "PCAR" "AEP" "HONA" "XEL" "FANG" "BKR" "EXC" "FER" "RKLB" "AXON" "CPRT" "AMGN" "GILD" "VRTX" "ISRG" "REGN" "MRNA" "IDXX" "MDLN" "GEHC" }
+ ?co p:P414 ?listing . ?listing pq:P249 ?ticker; ps:P414 wd:Q82059.
+ ?co p:P2226 ?c . ?c psv:P2226 ?v; pq:P585 ?date . ?v wikibase:quantityAmount ?cap; wikibase:quantityUnit wd:Q4917 .
+ FILTER(YEAR(?date)>=2017) }
