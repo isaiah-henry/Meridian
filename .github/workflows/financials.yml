@@ -17,10 +17,13 @@ jobs:
     if: github.repository == 'isaiah-henry/Meridian' && github.ref == 'refs/heads/main' && !github.event.repository.private && vars.MERIDIAN_DISABLED != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 65
+    outputs:
+      snapshot: ${{ steps.month.outputs.snapshot }}
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
@@ -63,6 +66,23 @@ jobs:
         with:
           path: public
           retention-days: 1
+      - name: Check whether a monthly data backup is due
+        id: month
+        run: python data/snapshot.py >> "$GITHUB_OUTPUT"
+      - name: Pass the verified public files to the backup job
+        if: steps.month.outputs.snapshot != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verified-snapshot
+          retention-days: 1
+          overwrite: true
+          if-no-files-found: error
+          path: |
+            index.html
+            coverage.csv
+            src/market.json
+            src/financials.json
+            src/consensus.json
 
   deploy:
     needs: build
@@ -77,3 +97,35 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  snapshot:
+    needs: [build, deploy]
+    if: needs.build.outputs.snapshot != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: verified-snapshot
+          path: ${{ runner.temp }}/verified
+      - name: Commit only the five public snapshot files
+        env:
+          MONTH: ${{ needs.build.outputs.snapshot }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$MONTH" =~ ^[0-9]{4}-[0-9]{2}$ ]]
+          files=(index.html coverage.csv src/market.json src/financials.json src/consensus.json)
+          for file in "${files[@]}"; do
+            test -s "$RUNNER_TEMP/verified/$file"
+            install -m 644 "$RUNNER_TEMP/verified/$file" "$file"
+          done
+          git add -- "${files[@]}"
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Archive Meridian data for $MONTH"
+          git push origin HEAD:refs/heads/main

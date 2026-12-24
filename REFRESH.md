@@ -10,6 +10,14 @@
 - An unavailable feed retains its prior snapshot. A partial refresh produces a warning. If all attempted feeds fail or validation fails, Pages keeps the previous deployment. Check the run log for the affected feeds. A publication date can lag the last successful check.
 - The build has read access to repository contents. Only the deploy job receives Pages deployment permissions. The SEC user agent is passed as an encrypted repository secret to the refresh step. No local configuration or private state folder is included in the Pages artifact.
 
+## Monthly backups
+
+Once per UTC month, the first successfully deployed build with a current, error-free refresh and changed observations saves the published HTML, coverage CSV and three data files on main. The commit title is `Archive Meridian data for YYYY-MM`. Price changes, new headlines, financial results or changes in analyst coverage qualify. Changes to timestamps alone do not. If a refresh fails, the next eligible run can retry.
+
+Only the snapshot job receives repository write access. It receives five public files from the build, runs after deployment and uses the temporary GitHub Actions token. The push does not trigger another deployment. A concurrent edit to main will prevent the push from overwriting newer work. Pull main before making local changes.
+
+These commits provide recent recovery data if the Actions cache is lost. They also create regular repository activity. Check the [workflow history](https://github.com/isaiah-henry/Meridian/actions/workflows/financials.yml) if no backup appears for a month. GitHub still controls its inactivity and free usage policies.
+
 ## Controls
 
 To pause updates, set the Actions variable MERIDIAN_DISABLED to true. To resume, remove that variable and run the workflow on main. GitHub can [disable scheduled workflows after 60 days of repository inactivity](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows). Use **Enable workflow** on the Actions page if needed.

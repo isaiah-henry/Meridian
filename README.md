@@ -37,7 +37,7 @@ node tests/financials.cjs
 
 The checks validate the daily bars, map windows, all 10,100 ordered comparisons and the financial views in both chart styles across available frequencies. The last command writes coverage.csv. Open tests/mobile.html on the local server to compare three phone widths.
 
-See [scheduled refresh instructions](REFRESH.md) for the local pipeline and GitHub workflow. Committed files are a baseline for offline use. The website and hosted coverage report reflect subsequent refreshes.
+See [scheduled refresh instructions](REFRESH.md) for the local pipeline and GitHub workflow. A monthly commit saves a verified offline copy when the underlying data changes. The website and hosted coverage report reflect subsequent refreshes.
 
 ## Privacy and motion
 
