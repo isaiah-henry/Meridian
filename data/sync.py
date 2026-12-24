@@ -88,6 +88,9 @@ def run(args):
             tmp.write_text(json.dumps(status,indent=2))
             tmp.replace(state)
         print('Completed',json.dumps(status),flush=True)
+        if failures and changes and args.allow_partial:
+            print('::warning::Kept previous data for ' + ', '.join(failures))
+            return 0
         return 1 if failures else 0
 
 
@@ -96,6 +99,7 @@ if __name__=='__main__':
     parser.add_argument('--local',type=Path,help='Private scheduler state folder')
     parser.add_argument('--node')
     parser.add_argument('--output',type=Path)
+    parser.add_argument('--allow-partial',action='store_true',help='Publish validated partial updates when a feed fails')
     parser.add_argument('--force',action='store_true')
     parser.add_argument('--verify',action='store_true')
     parser.add_argument('jobs',nargs='*')

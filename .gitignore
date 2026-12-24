@@ -10,3 +10,4 @@ sec-contact
 data/raw/
 public/
 node_modules/
+.refresh/
